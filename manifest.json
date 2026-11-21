@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "at": "2026-11-20 19:20:48",
+  "minScript": "3.9.0",
+  "note": "三国杀跨服换肤 远程索引（纯网络 + 本地缓存）",
+  "files": {
+    "index": {
+      "path": "index/index_3df00c8d.json",
+      "bytes": 475407,
+      "sha256": "3df00c8de53d33aca4c7ddee064230c5cfe2fd194453a7ec46be198a41c8b53c",
+      "counts": {
+        "yjcmGenerals": 424,
+        "yjcmSkins": 2013,
+        "mobileGenerals": 578,
+        "mobileSkins": 2739,
+        "mobileFaces": 1528,
+        "mobileDynPacks": 448,
+        "layout": 446
+      }
+    },
+    "voice": {
+      "path": "voice/voice_1981d594.json",
+      "bytes": 231099,
+      "sha256": "1981d5949864e8bde73b4b34c9b4321f2bddf00afcce1aba16248888248938f5",
+      "counts": {
+        "mobileVoice": 439,
+        "ol2py": 722,
+        "voiceFx": 276,
+        "vyP": 1415,
+        "vyY": 1533,
+        "vyTwo": 952
+      }
+    }
+  }
+}
