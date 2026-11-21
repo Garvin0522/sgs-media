@@ -23,18 +23,6 @@ voice/voice_<hash8>.json         # 语音表（移动版 3 张 + yjcm 3 张）
 备源  https://gcore.jsdelivr.net/gh/Garvin0522/sgs-media@main/manifest.json
 ```
 
-顺序试，第一个能用的就收：gh-proxy 实质直读 GitHub raw（≈60s 生效），jsDelivr 会滞后
-12 小时左右，只当兜底。都走 `fetch`（两个源都带 `Access-Control-Allow-Origin: *`，
-游戏页也没有 CSP），所以脚本**不需要**为此新增 `@connect`，老用户不用重装。
-
-拿到包之后：
-
-1. 校验 `sha256`（对不上就丢掉，宁可继续用旧的）；
-2. 校验 `minScript`（脚本太老就拒绝，避免吃到不认识的字段）；
-3. 写进 `localStorage['__xcSgsMedia']`，下次冷启动先读它，再后台比对 manifest；
-4. 热替换：清空 `SKIN_BY_KEY` 反查表、还原已下架皮肤的选择、重刷座位与选肤面板。
-
-同一份 `at` 不会重复下载；失败按 30s → 1m → 2m → 4m → 8m → 30m 退避重试。
 
 ## 怎么更新
 
