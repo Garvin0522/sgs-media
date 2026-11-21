@@ -1,6 +1,6 @@
 # sgs-media
 
-三国杀 OL「跨服换肤」用户脚本的**远程索引**仓库。脚本 3.9.0 起不再把皮肤表内嵌进 `.user.js`，
+三国杀 OL「跨服换肤」用户脚本的**远程索引**仓库。脚本 3.9.0 起不再把皮肤表内嵌
 改从这里取 —— 加武将、加皮肤、补语音时**只更新这个仓库，不用重新发脚本**。
 
 ## 目录
@@ -23,8 +23,12 @@ voice/voice_<hash8>.json         # 语音表（移动版 3 张 + yjcm 3 张）
 备源  https://gcore.jsdelivr.net/gh/Garvin0522/sgs-media@main/manifest.json
 ```
 
-顺序试，第一个能用的就收：gh-proxy 实质直读 GitHub raw（≈60s 生效），jsDelivr 会滞后
-12 小时左右，只当兜底。都走 `fetch`（两个源都带 `Access-Control-Allow-Origin: *`，
+分两种用途（v3.9.1 起）：
+
+- **manifest 走 gh-proxy**：要"新"，≈60s 生效；
+- **两个包走 jsDelivr**（`fastly` → `gcore` → `gh-proxy`）：要"快"，边缘缓存 + br 压缩
+  （index 包 475 KB → 176 KB）。包名带内容 hash，所以 CDN 滞后也不会拿到旧内容，
+  顶多是"新文件名还没同步"→ 404 → 落回 gh-proxy。都走 `fetch`（两个源都带 `Access-Control-Allow-Origin: *`，
 游戏页也没有 CSP），所以脚本**不需要**为此新增 `@connect`，老用户不用重装。
 
 拿到包之后：
