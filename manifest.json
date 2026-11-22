@@ -30,6 +30,14 @@
         "vyY": 1535,
         "vyTwo": 952
       }
+    },
+    "tune": {
+      "path": "tune/tune_6af1dd0a.json",
+      "bytes": 12992,
+      "sha256": "6af1dd0aabd51c0d47691a91ccd15d6a20bf185df83a6295f3bc378a12346fa7",
+      "counts": {
+        "tunes": 474
+      }
     }
   }
 }
