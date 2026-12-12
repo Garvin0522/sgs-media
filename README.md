@@ -9,6 +9,7 @@
 manifest.json                    # 入口：版本、两个包的文件名/sha256/条数
 index/index_<hash8>.json         # 皮肤索引（yjcm 皮肤表 + 移动版全量索引 + 官方布局）
 voice/voice_<hash8>.json         # 语音表（移动版 3 张 + yjcm 3 张）
+tune/tune_<hash8>.json           # 逐皮肤构图（**只补本地没有的 key**，内置的永远优先）
 ```
 
 两个包拆开是因为语音只在开语音功能时才需要，且和皮肤表的更新节奏不总同步。
@@ -18,7 +19,7 @@ voice/voice_<hash8>.json         # 语音表（移动版 3 张 + yjcm 3 张）
 ## 客户端怎么取
 
 ```
-主源  https://gh-proxy.com/https://raw.githubusercontent.com/Garvin0522/sgs-media/main/manifest.json
+主源  https://gh-proxy.org/https://raw.githubusercontent.com/Garvin0522/sgs-media/main/manifest.json
 备源  https://fastly.jsdelivr.net/gh/Garvin0522/sgs-media@main/manifest.json
 备源  https://gcore.jsdelivr.net/gh/Garvin0522/sgs-media@main/manifest.json
 ```
