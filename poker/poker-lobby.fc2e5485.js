@@ -319,6 +319,10 @@ var XCPokerPolicy=(function (E) {
     oppMulti: 140,     // 对手剩 2 张内时出多张更安全
     lowFirst: 2,       // 主点数每点扣分（越小越优先出）
     worseHand: -90,    // 每拆散一手
+    // 记牌 2.0：同牌型里大于 main 的点数对手已凑不出能压的组合，牌权基本稳住。
+    // 60 是实测甜点：低于“省一张大牌”的边际价值(highKeep 30/张)，只微调不诱导乱出大牌；
+    // 调到 150 地主直接掉 8 个点，45 以下则被其他项淹没，等于没开。
+    unbeatable: 60,
     passBase: 0        // 过牌基准分
   };
 
@@ -330,7 +334,10 @@ var XCPokerPolicy=(function (E) {
     return d;
   }
 
-  /* 未见牌 = 全牌池 - 自己手牌 - 已出 - 明底牌 */
+  /* 未见牌 = 全牌池 - 自己手牌 - 已出 - 明底牌
+   * 注意：这里是 1.0 的简化版（只看调用方传入的 played，通常是桌面当前这一手），
+   * 已被 memory.js 的 unseen 取代，保留仅供旧用例与离线脚本调用。
+   * 语义也不同：这里把底牌当“已知”扣掉，而底牌其实在地主手里，是能压我的牌。 */
   function unseen(state) {
     var pool = fullDeck();
     var sub = function (arr) {
@@ -419,6 +426,33 @@ var XCPokerPolicy=(function (E) {
     return (E.TYPE_CN[info.t] || info.t) + '(' + info.main + ')×' + info.len;
   }
 
+  /* ---------- 记牌 2.0 ---------- */
+
+  /* 对手是否还藏得住炸弹（四张同点全未见，或双王都在） */
+  function bombRiskMem(mem) {
+    var u = mem.unseen;
+    if (u[16] > 0 && u[17] > 0) return true;
+    for (var r = 3; r <= 15; r++) if (u[r] === 4) return true;
+    return false;
+  }
+
+  /* 同牌型里，比 main 大的点数对手凑不出能压的张数组合
+   * 只处理单/对/三这三类：顺子、连对、飞机的组合可行性判断成本高且容易误判 */
+  function unbeatableByMem(mem, info) {
+    if (!info || E.isBomb(info)) return false;
+    var need;
+    if (info.t === TYPE.SINGLE) need = 1;
+    else if (info.t === TYPE.PAIR) need = 2;
+    else if (info.t === TYPE.TRIPLE || info.t === TYPE.TRIPLE1 || info.t === TYPE.TRIPLE2) need = 3;
+    else return false;
+    if (info.main >= 17) return true;
+    var u = mem.unseen;
+    for (var r = info.main + 1; r <= 17; r++) {
+      if ((u[r] || 0) >= need) return false;
+    }
+    return !bombRiskMem(mem);
+  }
+
   function evaluate(state, cand) {
     var after = handMinus(state.hand, cand.ranks);
     var info = E.classify(cand.ranks);
@@ -471,6 +505,17 @@ var XCPokerPolicy=(function (E) {
     // 7. 把原本的牌型拆散了（手数反而变多）
     if (hcAfter > hcBefore) { s += W.worseHand * (hcAfter - hcBefore); reason.push('拆散牌型'); }
 
+    // 8. 记牌 2.0：只在“同牌型里确实没人压得住”时加分
+    //    注意别用“本手点数已绝张”当安全判据 —— 能压我的永远是更大的点数，
+    //    跟同点数在不在场上没关系（早期这么写会诱导乱出大牌，实测掉 12 个点）。
+    //    只在不拆牌的前提下给分，避免为了安全把对子拆成单张。
+    if (state.mem && state.mem.unseen && state.mem.exact && hcAfter <= hcBefore) {
+      if (unbeatableByMem(state.mem, info)) {
+        s += W.unbeatable;
+        reason.push('无人能压');
+      }
+    }
+
     return { score: s, reason: reason.join('、') };
   }
 
@@ -506,7 +551,8 @@ var XCPokerPolicy=(function (E) {
   return {
     W: W, fullDeck: fullDeck, unseen: unseen, handMinus: handMinus,
     evaluate: evaluate, decide: decide, describe: describe,
-    isTeammate: isTeammate, minOpponentCount: minOpponentCount, danger: danger
+    isTeammate: isTeammate, minOpponentCount: minOpponentCount, danger: danger,
+    unbeatableByMem: unbeatableByMem, bombRiskMem: bombRiskMem
   };
 })(XCPokerEngine);
 var XCPokerMoves=(function (E) {
@@ -650,7 +696,203 @@ var XCPokerMoves=(function (E) {
 
   return { genMoves: genMoves };
 })(XCPokerEngine);
-var XCPokerAuto=(function (E, P, M) {
+var XCPokerMemory=(function (E) {
+  'use strict';
+
+  var TOTAL = {};
+  (function () {
+    for (var r = 3; r <= 15; r++) TOTAL[r] = 4;
+    TOTAL[16] = 1;
+    TOTAL[17] = 1;
+  })();
+
+  var ALL_RANKS = (function () {
+    var a = [];
+    for (var r = 3; r <= 17; r++) a.push(r);
+    return a;
+  })();
+
+  function create() { return fresh(); }
+
+  function fresh() {
+    return {
+      seen: {},          // 指纹 -> 1，已消费过的 history 条目
+      playedKnown: {},   // rank -> 已明出张数（三家合计）
+      playedBySeat: {},  // seat -> {rank: 张数}
+      hiddenBySeat: {},  // seat -> 暗牌张数（点数未知）
+      hidden: 0,         // 暗牌合计
+      unseen: {},        // rank -> 对手可能持有张数
+      unseenTotal: 0,
+      exact: false,      // 绝张判断是否可信
+      miss: 0,           // 交叉校验差值：对手实际余量 - 本器推断张数
+      voidRanks: [],
+      bombThreat: {},
+      scanned: 0,        // 已扫描的 history 长度（诊断）
+      consumed: 0        // 真正计入的 action 数（诊断）
+    };
+  }
+
+  function reset(mem) {
+    var f = fresh();
+    for (var k in f) mem[k] = f[k];
+    return mem;
+  }
+
+  /* 统一取点数：数字 / 牌对象(rank) / 牌对象(id) 三种来源都吃 */
+  function rankOf(c) {
+    if (c == null) return null;
+    if (typeof c === 'number') return (c >= 3 && c <= 17) ? c : null;
+    var r = c.rank;
+    if (typeof r === 'number' && r >= 3 && r <= 17) return r;
+    if (c.id != null) {
+      r = E.cardRank(c.id);
+      if (r >= 3 && r <= 17) return r;
+    }
+    return null;
+  }
+
+  /* 去重指纹：座位 + 出牌后余量 + 张数 + 牌型 + 点数序列
+   * remaining 单调递减，是最强的区分位；技能给牌让余量回弹时再靠点数序列兜底。 */
+  function fpOf(a) {
+    var parts = [a.seat, a.remaining, a.count, a.combination || 0];
+    var cs = a.cards || [];
+    for (var i = 0; i < cs.length; i++) {
+      var r = rankOf(cs[i]);
+      parts.push(r == null ? '?' : r);
+    }
+    return parts.join('|');
+  }
+
+  function consumePlay(mem, a) {
+    var cs = a.cards || [], known = 0, i, r;
+    var seat = a.seat;
+    for (i = 0; i < cs.length; i++) {
+      r = rankOf(cs[i]);
+      if (r == null) continue;
+      known++;
+      mem.playedKnown[r] = (mem.playedKnown[r] || 0) + 1;
+      var per = mem.playedBySeat[seat] || (mem.playedBySeat[seat] = {});
+      per[r] = (per[r] || 0) + 1;
+    }
+    var cnt = typeof a.count === 'number' ? a.count : cs.length;
+    if (cnt > known) {
+      var h = cnt - known;        // 暗牌：张数确定、点数未知
+      mem.hidden += h;
+      mem.hiddenBySeat[seat] = (mem.hiddenBySeat[seat] || 0) + h;
+    }
+    mem.consumed++;
+  }
+
+  /* 消费 view.history，然后重算派生量 */
+  function observe(mem, view) {
+    if (!mem || !view) return mem;
+    var hist = view.history || [];
+    for (var i = 0; i < hist.length; i++) {
+      var a = hist[i];
+      if (!a || a.type !== 'play') continue;      // pass / gain / discard 不改变牌池
+      var fp = fpOf(a);
+      if (mem.seen[fp]) continue;
+      mem.seen[fp] = 1;
+      consumePlay(mem, a);
+    }
+    mem.scanned = hist.length;
+    recompute(mem, view);
+    return mem;
+  }
+
+  function recompute(mem, view) {
+    var my = {}, i, r;
+    var hand = view.hand || [];
+    for (i = 0; i < hand.length; i++) {
+      r = rankOf(hand[i]);
+      if (r != null) my[r] = (my[r] || 0) + 1;
+    }
+
+    var unseen = {}, sum = 0;
+    for (i = 0; i < ALL_RANKS.length; i++) {
+      r = ALL_RANKS[i];
+      var u = TOTAL[r] - (my[r] || 0) - (mem.playedKnown[r] || 0);
+      if (u < 0) u = 0;                 // 记重了也不会算出负数
+      unseen[r] = u;
+      sum += u;
+    }
+    mem.unseen = unseen;
+    mem.unseenTotal = sum;
+
+    /* 交叉校验：对手手里真实张数 vs 本器推断张数（推断值要减掉暗牌占位） */
+    var other = 0, seats = view.seats || [];
+    for (i = 0; i < seats.length; i++) {
+      if (!seats[i]) continue;
+      if (seats[i].id === view.selfSeat) continue;
+      other += (typeof seats[i].count === 'number' ? seats[i].count : 0);
+    }
+    mem.miss = other - (sum - mem.hidden);
+    mem.exact = (mem.hidden === 0 && mem.miss === 0);
+
+    mem.voidRanks = [];
+    for (i = 0; i < ALL_RANKS.length; i++) {
+      r = ALL_RANKS[i];
+      if (unseen[r] === 0) mem.voidRanks.push(r);
+    }
+
+    /* 炸弹威胁：对手余量 >=4 且该点数 4 张全在未见池 */
+    var threat = {};
+    for (i = 0; i < seats.length; i++) {
+      var s = seats[i];
+      if (!s || s.id === view.selfSeat) continue;
+      if ((s.count || 0) < 4) continue;
+      var arr = [];
+      for (var r2 = 3; r2 <= 15; r2++) if (unseen[r2] === 4) arr.push(r2);
+      if (unseen[16] === 1 && unseen[17] === 1) arr.push(0);   // 0 = 王炸风险
+      if (arr.length) threat[s.id] = arr;
+    }
+    mem.bombThreat = threat;
+    return mem;
+  }
+
+  /* 给策略层用的只读快照 */
+  function snapshot(mem) {
+    if (!mem) return null;
+    return {
+      unseen: mem.unseen,
+      exact: mem.exact,
+      voidRanks: mem.voidRanks,
+      hidden: mem.hidden,
+      miss: mem.miss,
+      bombThreat: mem.bombThreat,
+      unseenTotal: mem.unseenTotal
+    };
+  }
+
+  /* 是否存在炸弹风险（任一对手有余量且有 4 张同点未见，或双王都未见） */
+  function bombRisk(mem) {
+    if (!mem || !mem.unseen) return 0.005;   // 无记牌时给一个极小基准
+    var u = mem.unseen;
+    if (u[16] > 0 && u[17] > 0) return 1;
+    for (var r = 3; r <= 15; r++) if (u[r] === 4) return 1;
+    return 0;
+  }
+
+  /* 诊断：一眼看出记牌有没有跑偏 */
+  function summary(mem) {
+    if (!mem) return null;
+    var voidTxt = mem.voidRanks.map(function (r) {
+      return r === 16 ? '小王' : r === 17 ? '大王' : r === 15 ? '2' : r === 14 ? 'A' :
+        r === 13 ? 'K' : r === 12 ? 'Q' : r === 11 ? 'J' : String(r);
+    }).join('');
+    return '记牌 ' + (mem.exact ? '精确' : '模糊(h' + mem.hidden + ',miss' + mem.miss + ')') +
+      ' 未见' + mem.unseenTotal + ' 绝张[' + voidTxt + ']';
+  }
+
+  return {
+    TOTAL: TOTAL, ALL_RANKS: ALL_RANKS,
+    create: create, reset: reset, fresh: fresh,
+    observe: observe, recompute: recompute, snapshot: snapshot,
+    rankOf: rankOf, bombRisk: bombRisk, summary: summary,
+    _fp: fpOf
+  };
+})(XCPokerEngine);
+var XCPokerAuto=(function (E, P, M, MEM) {
   'use strict';
 
   var MAX_FAILS = 2;
@@ -676,6 +918,7 @@ var XCPokerAuto=(function (E, P, M) {
   var stuckLogged = false;
   var lastDecision = '';    // 诊断用：最近一次决策记录
   var skillRetry = 0;       // 技能提交失败的重试计数（限次，避免原地刷屏）
+  var mem = MEM ? MEM.create() : null;   // 记牌 2.0：跨 tick 累积的未见牌账本
 
   function now() { return Date.now(); }
   function log(m) { try { host && host.log && host.log('[接管] ' + m); } catch (e) {} }
@@ -685,6 +928,7 @@ var XCPokerAuto=(function (E, P, M) {
     host = h; attachToken++; active = false; hintWait = null;
     retry = 0; lastDecKey = null; lastDecAt = 0; failedThisRound = false;
     stuckAt = 0; stuckLogged = false; skillRetry = 0;
+    if (mem) MEM.reset(mem);          // 换牌桌 = 换牌局，旧账本必须清零
   }
 
   function takeover() { return fails < MAX_FAILS && !failedThisRound; }
@@ -715,6 +959,7 @@ var XCPokerAuto=(function (E, P, M) {
     failedThisRound = false;
     lastDecKey = null;
     skillRetry = 0;
+    if (mem) MEM.reset(mem);
     stats = { plays: 0, passes: 0, fails: 0, hints: 0, fallback: 0, decisions: 0 };
   }
 
@@ -729,6 +974,7 @@ var XCPokerAuto=(function (E, P, M) {
     stuckAt = 0;
     stuckLogged = false;
     skillRetry = 0;
+    if (mem) MEM.reset(mem);          // 新一局重新开账
     if (takeover()) active = true;
   }
 
@@ -771,6 +1017,8 @@ var XCPokerAuto=(function (E, P, M) {
 
   function buildState(v) {
     var counts = {}, landlordSeat = null, i;
+    // 先记账：history 增量消费 + 与座位余量对账，然后才让策略层看
+    if (mem) { try { MEM.observe(mem, v); } catch (e) {} }
     for (i = 0; i < v.seats.length; i++) {
       var s = v.seats[i];
       counts[s.id] = typeof s.count === 'number' ? s.count : 0;
@@ -797,7 +1045,8 @@ var XCPokerAuto=(function (E, P, M) {
       played: played,
       bottom: handRanks(v.bottom),
       candidates: [],
-      canPass: v.canPass === true
+      canPass: v.canPass === true,
+      mem: mem ? MEM.snapshot(mem) : null
     };
   }
 
@@ -1370,6 +1619,8 @@ var XCPokerAuto=(function (E, P, M) {
       return {
         active: active, fails: fails, retry: retry, stats: stats,
         lastDecision: lastDecision, stuckAt: stuckAt, stuckLogged: stuckLogged,
+        mem: mem ? MEM.summary(mem) : null,
+        memRaw: mem ? { exact: mem.exact, hidden: mem.hidden, miss: mem.miss, unseenTotal: mem.unseenTotal, voidRanks: mem.voidRanks } : null,
         view: v ? {
           selfSeat: v.selfSeat, turnSeat: v.turnSeat, canHint: v.canHint,
           canPass: v.canPass, hintPending: v.hintPending, trustee: v.trustee,
@@ -1382,7 +1633,7 @@ var XCPokerAuto=(function (E, P, M) {
     },
     _tick: tick, _fail: fail
   };
-})(XCPokerEngine,XCPokerPolicy,XCPokerMoves);
+})(XCPokerEngine,XCPokerPolicy,XCPokerMoves,XCPokerMemory);
 return XCPokerAuto;
 })();
 /* ===== XC 斗地主接管 AI END ===== */
@@ -1424,5 +1675,5 @@ return {...SGSPlugin.default, manifest:{"id":"poker-lobby","name":"三国斗地�
 
 })();
 window.__XC_POKER_PLUGIN__=__pkg;
-window.__XC_POKER_BUILD__='c0172b62';
+window.__XC_POKER_BUILD__='fc2e5485';
 })();
