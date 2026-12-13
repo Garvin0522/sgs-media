@@ -1,8 +1,8 @@
 {
-  "build": "dc278fec",
-  "version": "0.3.95",
+  "build": "1dbdefaf",
+  "version": "0.3.96",
   "hostApi": 3,
-  "size": 641548,
-  "at": 1797171419,
+  "size": 641558,
+  "at": 1797171681,
   "note": "增加对局上报功能"
 }
