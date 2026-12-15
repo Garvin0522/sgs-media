@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "at": "2026-12-15 09:41:50",
+  "at": "2026-12-15 18:26:47",
   "minScript": "3.9.0",
   "note": "三国杀跨服换肤 远程索引（纯网络 + 本地缓存）",
   "files": {
     "index": {
-      "path": "index/index_a6fdfa01.json",
-      "bytes": 479719,
-      "sha256": "a6fdfa01b4981e29b3c6c782dd8d3ec8bb1bf28d0bbb30e4e0a384a5f513bee6",
+      "path": "index/index_c1943ea4.json",
+      "bytes": 479845,
+      "sha256": "c1943ea4f567eb91a30f5913ccc40fa6c848e25fe19856c3d246c7fa53340e7c",
       "counts": {
         "yjcmGenerals": 428,
-        "yjcmSkins": 2032,
+        "yjcmSkins": 2035,
         "mobileGenerals": 582,
         "mobileSkins": 2756,
         "mobileFaces": 1539,
@@ -19,15 +19,15 @@
       }
     },
     "voice": {
-      "path": "voice/voice_5c67f20d.json",
-      "bytes": 234763,
-      "sha256": "5c67f20d46807fd279d4aa13ead8e3ebcb967ef1fae083acbb652c3e0e463c56",
+      "path": "voice/voice_112ce949.json",
+      "bytes": 234898,
+      "sha256": "112ce949a628cf6c70ee9be6f6eae6fba0eaa32bb727f08c80fc4da646c88f0d",
       "counts": {
         "mobileVoice": 445,
         "ol2py": 722,
         "voiceFx": 282,
-        "vyP": 1430,
-        "vyY": 1550,
+        "vyP": 1433,
+        "vyY": 1553,
         "vyTwo": 946
       }
     },
