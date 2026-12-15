@@ -1,8 +1,8 @@
 {
-  "build": "8a3d1fd9",
-  "version": "0.3.104",
+   "build": "e929da46",
+  "version": "0.3.102",
   "hostApi": 3,
   "size": 797087,
   "at": 1797340376,
-  "note": "新增V2模型"
+  "note": ""
 }
