@@ -1,13 +1,13 @@
 {
   "v": 1,
-  "at": "2026-12-15 18:26:47",
+  "at": "2026-12-16 08:10:51",
   "minScript": "3.9.0",
   "note": "三国杀跨服换肤 远程索引（纯网络 + 本地缓存）",
   "files": {
     "index": {
-      "path": "index/index_c1943ea4.json",
+      "path": "index/index_adace3ff.json",
       "bytes": 479845,
-      "sha256": "c1943ea4f567eb91a30f5913ccc40fa6c848e25fe19856c3d246c7fa53340e7c",
+      "sha256": "adace3ffc7ca6f8aa22f239db79f33dd30ce5254f6f19d692ab8ef55608caeef",
       "counts": {
         "yjcmGenerals": 428,
         "yjcmSkins": 2035,
@@ -19,9 +19,9 @@
       }
     },
     "voice": {
-      "path": "voice/voice_112ce949.json",
+      "path": "voice/voice_0b6c7d60.json",
       "bytes": 234898,
-      "sha256": "112ce949a628cf6c70ee9be6f6eae6fba0eaa32bb727f08c80fc4da646c88f0d",
+      "sha256": "0b6c7d602ed167bb0bac567dc25958a4206e4ab0f124f9947289842e7efd8d17",
       "counts": {
         "mobileVoice": 445,
         "ol2py": 722,
@@ -32,11 +32,11 @@
       }
     },
     "tune": {
-      "path": "tune/tune_6af1dd0a.json",
-      "bytes": 12992,
-      "sha256": "6af1dd0aabd51c0d47691a91ccd15d6a20bf185df83a6295f3bc378a12346fa7",
+      "path": "tune/tune_9a9ea4e3.json",
+      "bytes": 13137,
+      "sha256": "9a9ea4e3fee9514828a3360f2c9718df4aeeb6615e4819e4b6090700b081aadf",
       "counts": {
-        "tunes": 474
+        "tunes": 477
       }
     }
   }
