@@ -1,0 +1,1060 @@
+{
+  "schemaVersion": 1,
+  "name": "耄耋卡面",
+  "version": "1.0.0",
+  "pixelRatio": 3,
+  "cardPixels": {
+    "width": 405,
+    "height": 570
+  },
+  "cards": [
+    {
+      "name": "Sha",
+      "title": "杀",
+      "label": "杀",
+      "kind": "基本",
+      "group": "standard"
+    },
+    {
+      "name": "Shan",
+      "title": "闪",
+      "label": "闪",
+      "kind": "基本",
+      "group": "standard"
+    },
+    {
+      "name": "Tao",
+      "title": "桃",
+      "label": "桃",
+      "kind": "基本",
+      "group": "standard"
+    },
+    {
+      "name": "HuoSha",
+      "title": "火杀",
+      "label": "火杀",
+      "kind": "基本",
+      "group": "maneuver"
+    },
+    {
+      "name": "LeiSha",
+      "title": "雷杀",
+      "label": "雷杀",
+      "kind": "基本",
+      "group": "maneuver"
+    },
+    {
+      "name": "Jiu",
+      "title": "酒",
+      "label": "酒",
+      "kind": "基本",
+      "group": "maneuver"
+    },
+    {
+      "name": "JueDou",
+      "title": "决斗",
+      "label": "决斗",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "ShunShouQianYang",
+      "title": "顺手牵羊",
+      "label": "顺手牵羊",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "GuoHeChaiQiao",
+      "title": "过河拆桥",
+      "label": "过河拆桥",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "WuZhongShengYou",
+      "title": "无中生有",
+      "label": "无中生有",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "JieDaoShaRen",
+      "title": "借刀杀人",
+      "label": "借刀杀人",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "WuXieKeJi",
+      "title": "无懈可击",
+      "label": "无懈可击",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "WanJianQiFa",
+      "title": "万箭齐发",
+      "label": "万箭齐发",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "NanManRuQin",
+      "title": "南蛮入侵",
+      "label": "南蛮入侵",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "TaoYuanJieYi",
+      "title": "桃园结义",
+      "label": "桃园结义",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "WuGuFengDeng",
+      "title": "五谷丰登",
+      "label": "五谷丰登",
+      "kind": "锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "LeBuSiShu",
+      "title": "乐不思蜀",
+      "label": "乐不思蜀",
+      "kind": "延时锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "ShanDian",
+      "title": "闪电",
+      "label": "闪电",
+      "kind": "延时锦囊",
+      "group": "standard"
+    },
+    {
+      "name": "HuoGong",
+      "title": "火攻",
+      "label": "火攻",
+      "kind": "锦囊",
+      "group": "maneuver"
+    },
+    {
+      "name": "TieSuoLianHuan",
+      "title": "铁索连环",
+      "label": "铁索连环",
+      "kind": "锦囊",
+      "group": "maneuver"
+    },
+    {
+      "name": "BingLiangCunDuan",
+      "title": "兵粮寸断",
+      "label": "兵粮寸断",
+      "kind": "延时锦囊",
+      "group": "maneuver"
+    },
+    {
+      "name": "ZhuGeLianNu",
+      "title": "诸葛连弩",
+      "label": "诸葛连弩",
+      "kind": "武器",
+      "group": "standard",
+      "range": 1
+    },
+    {
+      "name": "CiXiongShuangGuJian",
+      "title": "雌雄双股剑",
+      "label": "雌雄双股剑",
+      "kind": "武器",
+      "group": "standard",
+      "range": 2
+    },
+    {
+      "name": "QingGangJian",
+      "title": "青釭剑",
+      "label": "青釭剑",
+      "kind": "武器",
+      "group": "standard",
+      "range": 2
+    },
+    {
+      "name": "QingLongYanYueDao",
+      "title": "青龙偃月刀",
+      "label": "青龙偃月刀",
+      "kind": "武器",
+      "group": "standard",
+      "range": 3
+    },
+    {
+      "name": "ZhangBaSheMao",
+      "title": "丈八蛇矛",
+      "label": "丈八蛇矛",
+      "kind": "武器",
+      "group": "standard",
+      "range": 3
+    },
+    {
+      "name": "GuanShiFu",
+      "title": "贯石斧",
+      "label": "贯石斧",
+      "kind": "武器",
+      "group": "standard",
+      "range": 3
+    },
+    {
+      "name": "FangTianHuaJi",
+      "title": "方天画戟",
+      "label": "方天画戟",
+      "kind": "武器",
+      "group": "standard",
+      "range": 4
+    },
+    {
+      "name": "QiLinGong",
+      "title": "麒麟弓",
+      "label": "麒麟弓",
+      "kind": "武器",
+      "group": "standard",
+      "range": 5
+    },
+    {
+      "name": "HanBingJian",
+      "title": "寒冰剑",
+      "label": "寒冰剑",
+      "kind": "武器",
+      "group": "standard",
+      "range": 2
+    },
+    {
+      "name": "GuDingDao",
+      "title": "古锭刀",
+      "label": "古锭刀",
+      "kind": "武器",
+      "group": "maneuver",
+      "range": 2
+    },
+    {
+      "name": "ZhuQueYuShan",
+      "title": "朱雀羽扇",
+      "label": "朱雀羽扇",
+      "kind": "武器",
+      "group": "maneuver",
+      "range": 4
+    },
+    {
+      "name": "BaGuaZhen",
+      "title": "八卦阵",
+      "label": "八卦阵",
+      "kind": "防具",
+      "group": "standard"
+    },
+    {
+      "name": "RenWangDun",
+      "title": "仁王盾",
+      "label": "仁王盾",
+      "kind": "防具",
+      "group": "standard"
+    },
+    {
+      "name": "TengJia",
+      "title": "藤甲",
+      "label": "藤甲",
+      "kind": "防具",
+      "group": "maneuver"
+    },
+    {
+      "name": "BaiYinShiZi",
+      "title": "白银狮子",
+      "label": "白银狮子",
+      "kind": "防具",
+      "group": "maneuver"
+    },
+    {
+      "name": "ChiTu",
+      "title": "赤兔",
+      "label": "赤兔",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": -1
+    },
+    {
+      "name": "DaWan",
+      "title": "大宛",
+      "label": "大宛",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": -1
+    },
+    {
+      "name": "ZiXing",
+      "title": "紫騂",
+      "label": "紫騂",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": -1
+    },
+    {
+      "name": "DiLu",
+      "title": "的卢",
+      "label": "的卢",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": 1
+    },
+    {
+      "name": "JueYing",
+      "title": "绝影",
+      "label": "绝影",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": 1
+    },
+    {
+      "name": "ZhuaHuangFeiDian",
+      "title": "爪黄飞电",
+      "label": "爪黄飞电",
+      "kind": "坐骑",
+      "group": "standard",
+      "distance": 1
+    },
+    {
+      "name": "HuaLiu",
+      "title": "骅骝",
+      "label": "骅骝",
+      "kind": "坐骑",
+      "group": "maneuver",
+      "distance": 1
+    },
+    {
+      "name": "MuNiuLiuMa",
+      "title": "木牛流马",
+      "label": "木牛流马",
+      "kind": "宝物",
+      "group": "treasure"
+    },
+    {
+      "name": "HunTianYi",
+      "title": "浑天仪",
+      "label": "浑天仪",
+      "kind": "宝物",
+      "group": "derived"
+    },
+    {
+      "name": "QiongShu",
+      "title": "琼梳",
+      "label": "琼梳",
+      "kind": "宝物",
+      "group": "derived"
+    },
+    {
+      "name": "XiShu",
+      "title": "犀梳",
+      "label": "犀梳",
+      "kind": "宝物",
+      "group": "derived"
+    },
+    {
+      "name": "JinShu",
+      "title": "金梳",
+      "label": "金梳",
+      "kind": "宝物",
+      "group": "derived"
+    },
+    {
+      "name": "ShuFaZiJinGuan",
+      "title": "束发紫金冠",
+      "label": "束发紫金冠",
+      "kind": "宝物",
+      "group": "derived"
+    },
+    {
+      "name": "LingLongShiManDai",
+      "title": "玲珑狮蛮带",
+      "label": "玲珑狮蛮带",
+      "kind": "防具",
+      "group": "derived"
+    },
+    {
+      "name": "HongMianBaiHuaPao",
+      "title": "红锦百花袍",
+      "label": "红锦百花袍",
+      "kind": "防具",
+      "group": "derived"
+    },
+    {
+      "name": "WuShuangFangTianJi",
+      "title": "无双方天戟",
+      "label": "无双方天戟",
+      "kind": "武器",
+      "group": "derived",
+      "range": 4
+    },
+    {
+      "name": "XiaoLianNu",
+      "title": "小型连弩",
+      "label": "小型连弩",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 1
+    },
+    {
+      "name": "GuiLongZhanYueDao",
+      "title": "鬼龙斩月刀",
+      "label": "鬼龙斩月刀",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "ChiYanZhenHunQin",
+      "title": "赤炎镇魂琴",
+      "label": "赤炎镇魂琴",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 4
+    },
+    {
+      "name": "XiuLuoLianYuJi",
+      "title": "修罗炼狱戟",
+      "label": "修罗炼狱戟",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 4
+    },
+    {
+      "name": "LuanFengHeMingJian",
+      "title": "鸾凤和鸣剑",
+      "label": "鸾凤和鸣剑",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "SanJianLiangRenDao",
+      "title": "三尖两刃刀",
+      "label": "三尖两刃刀",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "WuLiuJian",
+      "title": "吴六剑",
+      "label": "吴六剑",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "QiBaoDao",
+      "title": "七宝刀",
+      "label": "七宝刀",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "BaiBiDao",
+      "title": "百辟刀",
+      "label": "百辟刀",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "BinTieShuangJi",
+      "title": "镔铁双戟",
+      "label": "镔铁双戟",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "JiuJieBian",
+      "title": "五行鹤翎扇",
+      "label": "五行鹤翎扇",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 4
+    },
+    {
+      "name": "LiuXingChui",
+      "title": "乌铁锁链",
+      "label": "乌铁锁链",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "JinWuLuoRiGong",
+      "title": "金乌落日弓",
+      "label": "金乌落日弓",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 9
+    },
+    {
+      "name": "XingTianPoJunFu",
+      "title": "刑天破军斧",
+      "label": "刑天破军斧",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 4
+    },
+    {
+      "name": "ShiQuanJian",
+      "title": "断魂",
+      "label": "断魂",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "LeiQie",
+      "title": "雷震",
+      "label": "雷震",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "ShouLiJian",
+      "title": "暗器飞刃",
+      "label": "暗器飞刃",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 5
+    },
+    {
+      "name": "TongZiQieAnGang",
+      "title": "斩魂刀",
+      "label": "斩魂刀",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "YaoDaoCunZheng",
+      "title": "妖刀赤瞳",
+      "label": "妖刀赤瞳",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 3
+    },
+    {
+      "name": "ChiXueQingFeng",
+      "title": "赤血青锋",
+      "label": "赤血青锋",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 2
+    },
+    {
+      "name": "YiTianShiNi",
+      "title": "倚天弑逆",
+      "label": "倚天弑逆",
+      "kind": "武器",
+      "group": "shanhetu",
+      "range": 4
+    },
+    {
+      "name": "GuoFengYuPao",
+      "title": "国风玉袍",
+      "label": "国风玉袍",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "QiMenBaZhen",
+      "title": "奇门八阵",
+      "label": "奇门八阵",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "YuLinJia",
+      "title": "黑光铠",
+      "label": "黑光铠",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "HuXinJing",
+      "title": "护心镜",
+      "label": "护心镜",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "ZengJuZu",
+      "title": "铁甲胄",
+      "label": "铁甲胄",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "SanShou",
+      "title": "三首",
+      "label": "三首",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "JinHuanXianLinJia",
+      "title": "金环衔鳞甲",
+      "label": "金环衔鳞甲",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "GouXiang",
+      "title": "钩镶",
+      "label": "钩镶",
+      "kind": "防具",
+      "group": "shanhetu"
+    },
+    {
+      "name": "JueChenJinGe",
+      "title": "绝尘金戈",
+      "label": "绝尘金戈",
+      "kind": "坐骑",
+      "group": "shanhetu",
+      "distance": 1
+    },
+    {
+      "name": "QiCaiShenLu",
+      "title": "七彩神鹿",
+      "label": "七彩神鹿",
+      "kind": "坐骑",
+      "group": "shanhetu",
+      "distance": -1
+    },
+    {
+      "name": "XuWangZhiMian",
+      "title": "虚妄之冕",
+      "label": "虚妄之冕",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "TianJiTu",
+      "title": "天机图",
+      "label": "天机图",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "TaiGongYinFu",
+      "title": "太公阴符",
+      "label": "太公阴符",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "SanLve",
+      "title": "三略",
+      "label": "三略",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "ShanRangZhaoShu",
+      "title": "禅让诏书",
+      "label": "禅让诏书",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "SheLingJi",
+      "title": "蛇灵髻",
+      "label": "蛇灵髻",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "ZhaoGuJing",
+      "title": "照骨镜",
+      "label": "照骨镜",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "BaZhiJing",
+      "title": "昆仑镜",
+      "label": "昆仑镜",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "BaChiQiongGouYu",
+      "title": "螭纹玉佩",
+      "label": "螭纹玉佩",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "PingAnYuShou",
+      "title": "平安符",
+      "label": "平安符",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "TongQue",
+      "title": "铜雀",
+      "label": "铜雀",
+      "kind": "宝物",
+      "group": "shanhetu"
+    },
+    {
+      "name": "CaiLian1",
+      "title": "彩莲",
+      "label": "彩莲 · 武器",
+      "kind": "武器",
+      "group": "sun",
+      "range": 1
+    },
+    {
+      "name": "CaiLian2",
+      "title": "彩莲",
+      "label": "彩莲 · 防具",
+      "kind": "防具",
+      "group": "sun"
+    },
+    {
+      "name": "CaiLian9",
+      "title": "彩莲",
+      "label": "彩莲 · 宝物",
+      "kind": "宝物",
+      "group": "sun"
+    },
+    {
+      "name": "HongYunDangTou",
+      "title": "红运当头",
+      "label": "红运当头",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "LuoJingXiaShi",
+      "title": "落井下石",
+      "label": "落井下石",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "LeiGongZhuWo",
+      "title": "雷公助我",
+      "label": "雷公助我",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "QuanJiu",
+      "title": "劝酒",
+      "label": "劝酒",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "WuTianWuJie",
+      "title": "无天无界",
+      "label": "无天无界",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "NiSiWoHuo",
+      "title": "你死我活",
+      "label": "你死我活",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "ChuQiBuYi",
+      "title": "出其不意",
+      "label": "出其不意",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "DongZhuXianJi",
+      "title": "洞烛先机",
+      "label": "洞烛先机",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "SuiJiYingBian",
+      "title": "随机应变",
+      "label": "随机应变",
+      "kind": "锦囊",
+      "group": "shanhe"
+    },
+    {
+      "name": "ChuanGuoYuXi",
+      "title": "传国玉玺",
+      "label": "传国玉玺",
+      "kind": "宝物",
+      "group": "shanhe"
+    },
+    {
+      "name": "SaDouChengBing",
+      "title": "撒豆成兵",
+      "label": "撒豆成兵",
+      "kind": "锦囊",
+      "group": "shenwu"
+    },
+    {
+      "name": "YiHuaJieMu",
+      "title": "移花接木",
+      "label": "移花接木",
+      "kind": "锦囊",
+      "group": "shenwu"
+    },
+    {
+      "name": "CadjJianMa",
+      "title": "长安大舰",
+      "label": "长安大舰 · 进攻坐骑",
+      "kind": "坐骑",
+      "group": "shenwu",
+      "distance": -2
+    },
+    {
+      "name": "ShengSiYuGong",
+      "title": "生死与共",
+      "label": "生死与共",
+      "kind": "锦囊",
+      "group": "festival"
+    },
+    {
+      "name": "YouNanTongDang",
+      "title": "有难同当",
+      "label": "有难同当",
+      "kind": "锦囊",
+      "group": "festival"
+    },
+    {
+      "name": "LiangLeiChaDao",
+      "title": "两肋插刀",
+      "label": "两肋插刀",
+      "kind": "锦囊",
+      "group": "festival"
+    },
+    {
+      "name": "XiongDiQiXin",
+      "title": "兄弟齐心",
+      "label": "兄弟齐心",
+      "kind": "锦囊",
+      "group": "festival"
+    },
+    {
+      "name": "TunLiang",
+      "title": "屯粮",
+      "label": "屯粮",
+      "kind": "锦囊",
+      "group": "guandu"
+    },
+    {
+      "name": "YuanJun",
+      "title": "援军",
+      "label": "援军",
+      "kind": "锦囊",
+      "group": "guandu"
+    },
+    {
+      "name": "LuLiTongXin",
+      "title": "勠力同心",
+      "label": "勠力同心",
+      "kind": "锦囊",
+      "group": "guandu"
+    },
+    {
+      "name": "XuJiu",
+      "title": "酗酒",
+      "label": "酗酒",
+      "kind": "基本",
+      "group": "guandu"
+    },
+    {
+      "name": "PiLiChe",
+      "title": "霹雳车",
+      "label": "霹雳车",
+      "kind": "武器",
+      "group": "guandu",
+      "range": 9
+    },
+    {
+      "name": "Zong",
+      "title": "粽",
+      "label": "粽",
+      "kind": "基本",
+      "group": "dragon"
+    },
+    {
+      "name": "XiongHuangJiu",
+      "title": "雄黄酒",
+      "label": "雄黄酒",
+      "kind": "基本",
+      "group": "dragon"
+    },
+    {
+      "name": "TongZhouGongJi",
+      "title": "同舟共济",
+      "label": "同舟共济",
+      "kind": "锦囊",
+      "group": "dragon"
+    },
+    {
+      "name": "LiZhengShangYou",
+      "title": "力争上游",
+      "label": "力争上游",
+      "kind": "锦囊",
+      "group": "dragon"
+    },
+    {
+      "name": "NiShuiXingZhou",
+      "title": "逆水行舟",
+      "label": "逆水行舟",
+      "kind": "锦囊",
+      "group": "dragon"
+    },
+    {
+      "name": "HuiHun",
+      "title": "回魂",
+      "label": "回魂",
+      "kind": "锦囊",
+      "group": "other"
+    },
+    {
+      "name": "HongHuangZhiLi",
+      "title": "洪荒之力",
+      "label": "洪荒之力",
+      "kind": "锦囊",
+      "group": "other"
+    },
+    {
+      "name": "ZhuGeLianNu3v3",
+      "title": "连弩",
+      "label": "连弩",
+      "kind": "武器",
+      "group": "dragon",
+      "range": 1
+    },
+    {
+      "name": "CadjWeapon",
+      "title": "长安大舰",
+      "label": "长安大舰 · 武器",
+      "kind": "武器",
+      "group": "cadj",
+      "range": 6
+    },
+    {
+      "name": "CadjArmor",
+      "title": "长安大舰",
+      "label": "长安大舰 · 防具",
+      "kind": "防具",
+      "group": "cadj"
+    },
+    {
+      "name": "CadjJiaMa",
+      "title": "长安大舰",
+      "label": "长安大舰 · 防御坐骑",
+      "kind": "坐骑",
+      "group": "cadj",
+      "distance": 2
+    },
+    {
+      "name": "CadjTreasure",
+      "title": "长安大舰",
+      "label": "长安大舰 · 宝物",
+      "kind": "宝物",
+      "group": "cadj"
+    }
+  ],
+  "files": [
+    {
+      "file": "card.atlas",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/card.atlas",
+      "bytes": 27309,
+      "sha256": "515f8604cf7e297cc1d7eb1457ae68dd31577f744945f1e3a03d6fdaa4b83548"
+    },
+    {
+      "file": "cards.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards.webp",
+      "sha256": "4e6a9e0a843a203ebb4fc1fe13cf5e5811f9cea9229bebef584995ebf16a85f8",
+      "bytes": 918942
+    },
+    {
+      "file": "cards1.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards1.webp",
+      "sha256": "4a177df77c3a4c835162718f023dabe7f488924559693fd5f519986259794052",
+      "bytes": 964380
+    },
+    {
+      "file": "cards2.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards2.webp",
+      "sha256": "50255995cf0f85de07594063447dac7d6af94caa83f4d02bd83b5cd65593f139",
+      "bytes": 966436
+    },
+    {
+      "file": "cards3.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards3.webp",
+      "sha256": "49d0353d9a34906a93f842fd84b075218675efc40a7ee85edd570a7e3814907a",
+      "bytes": 944874
+    },
+    {
+      "file": "cards4.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards4.webp",
+      "sha256": "2f525fc0e5a65f788818ed681fed7e83b19c0d6b1c2b7891bd1f0ac134b19f69",
+      "bytes": 969620
+    },
+    {
+      "file": "cards5.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards5.webp",
+      "sha256": "b522b2cf0a811548381e360442935b0e7309a5e152562a7c73b2d3a23d743ee9",
+      "bytes": 982398
+    },
+    {
+      "file": "cards6.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards6.webp",
+      "sha256": "6dde9dfe7835d75f4fa17a9f9a88a5ce5e92c2a11dc1cd94a198969c3b2ca440",
+      "bytes": 976850
+    },
+    {
+      "file": "cards7.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards7.webp",
+      "sha256": "871bb97c7e6181ceff588a3927457e09d5708aad24d69a77422cb4d3b2d0f42b",
+      "bytes": 924994
+    },
+    {
+      "file": "cards8.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards8.webp",
+      "sha256": "40fc4f6e1ec49e5862ad2efde3e7e55e37eb25dda5ddcf957be5f4acea6efa04",
+      "bytes": 945966
+    },
+    {
+      "file": "cards9.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards9.webp",
+      "sha256": "fab6230fd9b37a9cd6668db16d52fedc59392ffa14c5bb823263de448fb44d88",
+      "bytes": 951490
+    },
+    {
+      "file": "cards10.webp",
+      "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/cards10.webp",
+      "sha256": "f99f7dc5607b5a1575e9c675dea7fc331f70653ee038f3d8f8f0376f5101ebb2",
+      "bytes": 970784
+    }
+  ],
+  "back": {
+    "name": "耄耋卡背",
+    "file": "back.webp",
+    "url": "https://raw.githubusercontent.com/Garvin0522/sgs-media/main/card-art/maodie/1.0.0/back.webp",
+    "width": 405,
+    "height": 570,
+    "bytes": 168298,
+    "sha256": "4615c6777f5120fe7a1caa574dcd2c56663dc7d7ea96656aa614d850ff2d5934"
+  }
+}
