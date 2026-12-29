@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "hostApi": 1,
-  "sha256": "63b4ad5f837da7f32f7a0eb3661c6bb33c537bf6cea8bf0b27bdda5d2749088d",
-  "signature": "mJjAkqPEuh0laquUQ0sqhXNrqWsMJGik2M/fued3gENQ0bpM/IS/fM89F9TDHDBWxsrS8iC77zD5J/HtXGz7Xg=="
+  "version": "1.0.1",
+  "hostApi": 2,
+  "sha256": "4dcf72424ef399af93e831c02e681ad1efbd61608fb8643880943fce86316004",
+  "signature": "GtNifXw5BHEDNe8ItSHrlaPqoBC2p0YL0YBACZdOUqtLmjVt5iF/G4RmY4ZbIPvnlwkkkiTqsLLFXOojOa+EkA=="
 }
